@@ -364,26 +364,7 @@ function SafeImage({
     );
   }
 
-  if (webpSrc) {
-    return (
-      <picture className="block h-full w-full">
-        <source srcSet={webpSrc} type="image/webp" />
-        <img
-          src={src || webpSrc}
-          alt={alt}
-          loading={loadingAttr}
-          fetchPriority={fetchPriorityAttr}
-          decoding="async"
-          style={imgStyle}
-          onError={() => setHasError(true)}
-          className={className}
-        />
-      </picture>
-    );
-  }
-
-  return (
-    <img
+  return (<img
       src={src}
       alt={alt}
       loading={loadingAttr}
