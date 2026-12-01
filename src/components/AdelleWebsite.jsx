@@ -82,7 +82,7 @@ const siteContent = {
       src: '/assets/images/hero/hero-dna-drug-screening.jpg',
       alt: 'Smiling healthcare professional wearing a white medical coat and blue gloves holding a DNA collection swab and specimen tube',
       objectPositionClass:
-        'object-[72%_20%] sm:object-[68%_22%] lg:object-[76%_22%]',
+        'object-[78%_18%] sm:object-[72%_20%] lg:object-[76%_22%]',
     },
     {
       id: 'hero-2',
@@ -97,7 +97,7 @@ const siteContent = {
       src: '/assets/images/hero/hero-family-dna-collection.jpg',
       alt: 'Healthcare professional explaining the DNA collection process to a family in a modern clinical environment',
       objectPositionClass:
-        'object-[65%_22%] sm:object-[60%_24%] lg:object-[58%_25%]',
+        'object-[82%_20%] sm:object-[68%_22%] lg:object-[58%_25%]',
     },
     {
       id: 'hero-3',
@@ -112,7 +112,7 @@ const siteContent = {
       src: '/assets/images/hero/hero-drug-screening-collection.jpg',
       alt: 'Healthcare professional attending to a worker wearing a high-visibility safety vest and sealing a specimen collection container',
       objectPositionClass:
-        'object-[68%_20%] sm:object-[64%_22%] lg:object-[62%_22%]',
+        'object-[76%_18%] sm:object-[68%_20%] lg:object-[62%_22%]',
     },
   ],
 
