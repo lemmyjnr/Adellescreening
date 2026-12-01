@@ -48,7 +48,7 @@ const siteContent = {
       { label: 'Saturday', value: 'By appointment' },
     ],
     streetAddress: null,
-    directionsUrl: null,
+    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Fort+Worth%2C+Texas',
     founderBio: null,
     founderQualifications: [],
     accreditations: [],
@@ -2016,6 +2016,15 @@ function ContactPage({ quoteRef }) {
               </h2>
               <p className="mt-2 text-sm font-semibold text-[#0B1F3A]">{biz.locationSummary}</p>
               <p className="mt-1 text-sm text-slate-600">{biz.serviceArea}</p>
+              <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
+                <iframe
+                  title="Adelle Screening & Testing Services Location Map - Fort Worth, Texas"
+                  src="https://www.google.com/maps?q=Fort+Worth,+TX&output=embed"
+                  className="h-52 w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
               {biz.streetAddress && (
                 <p className="mt-2 text-sm text-slate-700">{biz.streetAddress}</p>
               )}
