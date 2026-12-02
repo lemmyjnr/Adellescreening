@@ -401,7 +401,7 @@ function HeroCarousel({ navigate }) {
     if (isPaused) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, 6000);
+    }, 5000);
     return () => clearInterval(timer);
   }, [isPaused, slides.length]);
 
@@ -439,6 +439,27 @@ function HeroCarousel({ navigate }) {
       onTouchEnd={handleTouchEnd}
       className="relative h-[540px] w-full overflow-hidden bg-[#0B1F3A] sm:h-[600px] lg:h-[675px]"
     >
+      <style>{`
+        @keyframes adelleSlideProgress {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
+        }
+        @keyframes adelleHeroPhotoPanZoom {
+          0% { transform: scale(1) translate3d(0, 0, 0); }
+          100% { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+        }
+        @keyframes adelleGlowFloat {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.25; }
+          50% { transform: translate3d(18px, -14px, 0) scale(1.08); opacity: 0.42; }
+        }
+      `}</style>
+
+      <div
+        aria-hidden="true"
+        style={{ animation: 'adelleGlowFloat 8s ease-in-out infinite' }}
+        className="pointer-events-none absolute -left-24 top-12 z-10 h-80 w-80 rounded-full bg-[#2DD4BF]/25 blur-3xl"
+      />
+
       {slides.map((slide, idx) => {
         const isActive = idx === activeIndex;
         return (
@@ -448,11 +469,22 @@ function HeroCarousel({ navigate }) {
             aria-roledescription="slide"
             aria-label={`Slide ${idx + 1} of ${slides.length}`}
             aria-hidden={!isActive}
-            className={`absolute inset-0 transition-opacity duration-[800ms] ease-in-out ${
+            className={`absolute inset-0 transition-opacity duration-[850ms] ease-out ${
               isActive ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'
             }`}
           >
-            <div className="absolute inset-0">
+            <div
+              key={isActive ? `photo-active-${slide.id}` : `photo-idle-${slide.id}`}
+              style={
+                isActive
+                  ? {
+                      animation: 'adelleHeroPhotoPanZoom 5.6s ease-out forwards',
+                      animationPlayState: isPaused ? 'paused' : 'running',
+                    }
+                  : undefined
+              }
+              className="absolute inset-0 will-change-transform"
+            >
               <SafeImage
                 webpSrc={slide.webpSrc}
                 src={slide.src}
@@ -473,35 +505,62 @@ function HeroCarousel({ navigate }) {
 
             <div className="relative z-10 mx-auto flex h-full max-w-[1400px] items-center px-4 pb-16 pt-8 sm:px-6 lg:px-10">
               <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-teal-200 backdrop-blur-md sm:text-sm">
-                  <ShieldCheck className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
-                  {slide.badge}
-                </span>
+                <div
+                  className={`transition-all duration-700 ease-out ${
+                    isActive
+                      ? 'translate-y-0 opacity-100 delay-100'
+                      : 'translate-y-4 opacity-0 delay-0'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-teal-200 backdrop-blur-md sm:text-sm">
+                    <ShieldCheck className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
+                    {slide.badge}
+                  </span>
+                </div>
 
                 <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                  {slide.headlineLines.map((line, lineIdx) => (
-                    <span
-                      key={line}
-                      className={`block ${
-                        lineIdx === slide.accentLineIndex ? 'text-[#2DD4BF]' : 'text-white'
-                      }`}
-                    >
-                      {line}
-                    </span>
-                  ))}
+                  {slide.headlineLines.map((line, lineIdx) => {
+                    const delayClasses = ['delay-200', 'delay-300', 'delay-[400ms]'];
+                    return (
+                      <span
+                        key={line}
+                        className={`block transition-all duration-700 ease-out ${
+                          lineIdx === slide.accentLineIndex ? 'text-[#2DD4BF]' : 'text-white'
+                        } ${
+                          isActive
+                            ? `translate-y-0 opacity-100 ${delayClasses[lineIdx] || 'delay-300'}`
+                            : 'translate-y-5 opacity-0 delay-0'
+                        }`}
+                      >
+                        {line}
+                      </span>
+                    );
+                  })}
                 </h1>
 
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+                <p
+                  className={`mt-5 max-w-xl text-base leading-relaxed text-slate-200 transition-all duration-700 ease-out sm:text-lg ${
+                    isActive
+                      ? 'translate-y-0 opacity-100 delay-[480ms]'
+                      : 'translate-y-4 opacity-0 delay-0'
+                  }`}
+                >
                   {slide.description}
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <div
+                  className={`mt-7 flex flex-wrap items-center gap-3.5 transition-all duration-700 ease-out ${
+                    isActive
+                      ? 'translate-y-0 opacity-100 delay-[580ms]'
+                      : 'translate-y-4 opacity-0 delay-0'
+                  }`}
+                >
                   <button
                     type="button"
                     onClick={() => navigate(slide.primaryCta.path, slide.primaryCta.hash || '')}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-[#0F766E] focus:outline-none focus:ring-2 focus:ring-teal-300 focus:ring-offset-2 focus:ring-offset-[#0B1F3A] sm:text-base"
+                    className="group inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0F766E] hover:shadow-teal-900/40 focus:outline-none focus:ring-2 focus:ring-teal-300 focus:ring-offset-2 focus:ring-offset-[#0B1F3A] sm:text-base"
                   >
-                    <Calendar className="h-4 w-4" aria-hidden="true" />
+                    <Calendar className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
                     {slide.primaryCta.label}
                   </button>
                   <button
@@ -509,7 +568,7 @@ function HeroCarousel({ navigate }) {
                     onClick={() =>
                       navigate(slide.secondaryCta.path, slide.secondaryCta.hash || '')
                     }
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#0B1F3A] sm:text-base"
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#0B1F3A] sm:text-base"
                   >
                     <FileText className="h-4 w-4" aria-hidden="true" />
                     {slide.secondaryCta.label}
@@ -532,10 +591,21 @@ function HeroCarousel({ navigate }) {
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Go to slide ${idx + 1}: ${slide.headlineLines.join(' ')}`}
                 aria-current={active ? 'true' : 'false'}
-                className={`h-2.5 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-teal-300 ${
-                  active ? 'w-9 bg-[#2DD4BF]' : 'w-2.5 bg-white/45 hover:bg-white/75'
+                className={`relative h-2.5 overflow-hidden rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-teal-300 ${
+                  active ? 'w-12 bg-white/30' : 'w-2.5 bg-white/45 hover:bg-white/75'
                 }`}
-              />
+              >
+                {active && (
+                  <span
+                    key={`progress-${activeIndex}-${isPaused ? 'paused' : 'running'}`}
+                    style={{
+                      animation: 'adelleSlideProgress 5s linear forwards',
+                      animationPlayState: isPaused ? 'paused' : 'running',
+                    }}
+                    className="absolute inset-0 origin-left rounded-full bg-[#2DD4BF]"
+                  />
+                )}
+              </button>
             );
           })}
         </div>
@@ -545,7 +615,7 @@ function HeroCarousel({ navigate }) {
             type="button"
             onClick={goPrev}
             aria-label="Previous slide"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0B1F3A]/60 text-white backdrop-blur-md transition hover:bg-[#0D9488] focus:outline-none focus:ring-2 focus:ring-teal-300"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0B1F3A]/60 text-white backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-[#0D9488] focus:outline-none focus:ring-2 focus:ring-teal-300"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -553,7 +623,7 @@ function HeroCarousel({ navigate }) {
             type="button"
             onClick={goNext}
             aria-label="Next slide"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0B1F3A]/60 text-white backdrop-blur-md transition hover:bg-[#0D9488] focus:outline-none focus:ring-2 focus:ring-teal-300"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0B1F3A]/60 text-white backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-[#0D9488] focus:outline-none focus:ring-2 focus:ring-teal-300"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
