@@ -48,7 +48,7 @@ const siteContent = {
       { label: 'Saturday', value: 'By appointment' },
     ],
     streetAddress: null,
-    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Fort+Worth%2C+Texas',
+    directionsUrl: null,
     founderBio: null,
     founderQualifications: [],
     accreditations: [],
@@ -222,6 +222,77 @@ const siteContent = {
       'Please bring a valid government-issued photo ID and any employer authorisation form or testing order if applicable. Our team will confirm exact requirements when scheduling your visit.',
   },
 
+  mobileCollection: {
+    intro:
+      'Skip the travel and waiting room. Adelle brings professional, confidential DNA and drug specimen collection directly to your workplace, law office, residence, or preferred location across Fort Worth and the greater DFW metroplex.',
+    servicesAvailable: [
+      'On-site workplace DOT & non-DOT drug screening',
+      'Pre-employment & group employee specimen collection',
+      'Post-accident & reasonable-suspicion on-site dispatch',
+      'Mobile legal (chain-of-custody) DNA collection',
+      'Private non-legal paternity & family DNA collection',
+      'Scheduled multi-donor collection events for organisations',
+    ],
+    idealFor: [
+      'Employers & HR teams minimising employee downtime',
+      'Trucking, logistics & construction job sites',
+      'Busy families & individuals needing private home visits',
+      'Family law attorneys & legal offices',
+      'Healthcare facilities & community organisations',
+    ],
+    howItWorks: [
+      {
+        step: '01',
+        title: 'Request Mobile Availability',
+        description:
+          'Submit your preferred date, location, and testing type through our appointment or quote form.',
+      },
+      {
+        step: '02',
+        title: 'Confirm Logistics & Requirements',
+        description:
+          'Our team confirms travel availability across DFW, pricing, and any ID or paperwork needed.',
+      },
+      {
+        step: '03',
+        title: 'On-Site Professional Collection',
+        description:
+          'A trained Adelle collector arrives on time with sterile kits, completes chain-of-custody documentation, and coordinates lab delivery.',
+      },
+    ],
+    coverageNote:
+      'Mobile specimen collection is available by appointment for qualifying services throughout Fort Worth, Arlington, Dallas, and surrounding DFW communities.',
+  },
+
+  employersBusiness: {
+    intro:
+      'Keep your workplace safe, compliant, and productive. Adelle partners with employers, HR departments, staffing agencies, law firms, and organisations across DFW to deliver reliable drug screening and DNA collection programmes.',
+    corporateServices: [
+      'Pre-employment drug screening & rapid onboarding coordination',
+      'DOT & non-DOT workplace drug testing programmes',
+      'Random & periodic employee screening management',
+      'Post-accident & reasonable-suspicion specimen collection',
+      'On-site mobile collection for teams and job sites',
+      'Legal chain-of-custody DNA collection for law firms & agencies',
+    ],
+    industriesServed: [
+      'Corporate offices & HR departments',
+      'Transportation, trucking & logistics fleets',
+      'Staffing & recruitment agencies',
+      'Healthcare facilities & clinics',
+      'Family law firms & legal practices',
+      'Construction, manufacturing & industrial teams',
+      'Schools, educational & community organisations',
+      'Government & child/family service agencies',
+    ],
+    accountBenefits: [
+      'Dedicated corporate account & referral coordination',
+      'Flexible Fort Worth office visits or on-site mobile collection',
+      'Strict confidentiality and documented chain-of-custody protocols',
+      'Responsive scheduling to reduce hiring delays and downtime',
+    ],
+  },
+
   about: {
     whoWeAre: [
       'Adelle Screening and Testing Services LLC is a professional screening and specimen collection company based in Fort Worth, Texas.',
@@ -364,7 +435,26 @@ function SafeImage({
     );
   }
 
-  return (<img
+  if (webpSrc) {
+    return (
+      <picture className="block h-full w-full">
+        <source srcSet={webpSrc} type="image/webp" />
+        <img
+          src={src || webpSrc}
+          alt={alt}
+          loading={loadingAttr}
+          fetchPriority={fetchPriorityAttr}
+          decoding="async"
+          style={imgStyle}
+          onError={() => setHasError(true)}
+          className={className}
+        />
+      </picture>
+    );
+  }
+
+  return (
+    <img
       src={src}
       alt={alt}
       loading={loadingAttr}
@@ -816,10 +906,7 @@ function QuoteRequestForm({ idPrefix = 'quote' }) {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor={`${idPrefix}-fullName`}
-            className="block text-sm font-semibold text-[#0B1F3A]"
-          >
+          <label htmlFor={`${idPrefix}-fullName`} className="block text-sm font-semibold text-[#0B1F3A]">
             Full Name <span className="text-red-600">*</span>
           </label>
           <input
@@ -832,16 +919,11 @@ function QuoteRequestForm({ idPrefix = 'quote' }) {
             aria-invalid={Boolean(errors.fullName)}
             className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25"
           />
-          {errors.fullName && (
-            <p className="mt-1 text-xs font-medium text-red-600">{errors.fullName}</p>
-          )}
+          {errors.fullName && <p className="mt-1 text-xs font-medium text-red-600">{errors.fullName}</p>}
         </div>
 
         <div>
-          <label
-            htmlFor={`${idPrefix}-email`}
-            className="block text-sm font-semibold text-[#0B1F3A]"
-          >
+          <label htmlFor={`${idPrefix}-email`} className="block text-sm font-semibold text-[#0B1F3A]">
             Email Address <span className="text-red-600">*</span>
           </label>
           <input
@@ -858,10 +940,7 @@ function QuoteRequestForm({ idPrefix = 'quote' }) {
         </div>
 
         <div className="sm:col-span-2">
-          <label
-            htmlFor={`${idPrefix}-service`}
-            className="block text-sm font-semibold text-[#0B1F3A]"
-          >
+          <label htmlFor={`${idPrefix}-service`} className="block text-sm font-semibold text-[#0B1F3A]">
             Service <span className="text-red-600">*</span>
           </label>
           <select
@@ -874,21 +953,14 @@ function QuoteRequestForm({ idPrefix = 'quote' }) {
           >
             <option value="">Select a service...</option>
             {siteContent.serviceOptions.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
+              <option key={opt} value={opt}>{opt}</option>
             ))}
           </select>
-          {errors.service && (
-            <p className="mt-1 text-xs font-medium text-red-600">{errors.service}</p>
-          )}
+          {errors.service && <p className="mt-1 text-xs font-medium text-red-600">{errors.service}</p>}
         </div>
 
         <div>
-          <label
-            htmlFor={`${idPrefix}-phone`}
-            className="block text-sm font-semibold text-[#0B1F3A]"
-          >
+          <label htmlFor={`${idPrefix}-phone`} className="block text-sm font-semibold text-[#0B1F3A]">
             Phone Number <span className="text-xs font-normal text-slate-500">(Optional)</span>
           </label>
           <input
@@ -902,12 +974,8 @@ function QuoteRequestForm({ idPrefix = 'quote' }) {
         </div>
 
         <div>
-          <label
-            htmlFor={`${idPrefix}-organisation`}
-            className="block text-sm font-semibold text-[#0B1F3A]"
-          >
-            Organisation Name{' '}
-            <span className="text-xs font-normal text-slate-500">(Optional)</span>
+          <label htmlFor={`${idPrefix}-organisation`} className="block text-sm font-semibold text-[#0B1F3A]">
+            Organisation Name <span className="text-xs font-normal text-slate-500">(Optional)</span>
           </label>
           <input
             id={`${idPrefix}-organisation`}
@@ -920,10 +988,7 @@ function QuoteRequestForm({ idPrefix = 'quote' }) {
         </div>
 
         <div className="sm:col-span-2">
-          <label
-            htmlFor={`${idPrefix}-details`}
-            className="block text-sm font-semibold text-[#0B1F3A]"
-          >
+          <label htmlFor={`${idPrefix}-details`} className="block text-sm font-semibold text-[#0B1F3A]">
             What do you need? <span className="text-red-600">*</span>
           </label>
           <textarea
@@ -936,9 +1001,7 @@ function QuoteRequestForm({ idPrefix = 'quote' }) {
             aria-invalid={Boolean(errors.details)}
             className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25"
           />
-          {errors.details && (
-            <p className="mt-1 text-xs font-medium text-red-600">{errors.details}</p>
-          )}
+          {errors.details && <p className="mt-1 text-xs font-medium text-red-600">{errors.details}</p>}
         </div>
       </div>
 
@@ -1048,8 +1111,7 @@ function AppointmentRequestForm() {
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
               Thank you, <span className="font-semibold">{formData.fullName}</span>. We have
               received your request for <span className="font-semibold">{formData.service}</span> on{' '}
-              <span className="font-semibold">{formData.preferredDate}</span> ({formData.preferredTime}
-              ).
+              <span className="font-semibold">{formData.preferredDate}</span> ({formData.preferredTime}).
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
               Please note that this is an appointment request—not a confirmed booking yet. Adelle’s
@@ -1124,9 +1186,7 @@ function AppointmentRequestForm() {
             aria-invalid={Boolean(errors.fullName)}
             className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25"
           />
-          {errors.fullName && (
-            <p className="mt-1 text-xs font-medium text-red-600">{errors.fullName}</p>
-          )}
+          {errors.fullName && <p className="mt-1 text-xs font-medium text-red-600">{errors.fullName}</p>}
         </div>
 
         <div>
@@ -1177,21 +1237,14 @@ function AppointmentRequestForm() {
           >
             <option value="">Select a service...</option>
             {siteContent.serviceOptions.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
+              <option key={opt} value={opt}>{opt}</option>
             ))}
           </select>
-          {errors.service && (
-            <p className="mt-1 text-xs font-medium text-red-600">{errors.service}</p>
-          )}
+          {errors.service && <p className="mt-1 text-xs font-medium text-red-600">{errors.service}</p>}
         </div>
 
         <div>
-          <label
-            htmlFor="appt-preferredDate"
-            className="block text-sm font-semibold text-[#0B1F3A]"
-          >
+          <label htmlFor="appt-preferredDate" className="block text-sm font-semibold text-[#0B1F3A]">
             Preferred Date <span className="text-red-600">*</span>
           </label>
           <input
@@ -1203,16 +1256,11 @@ function AppointmentRequestForm() {
             aria-invalid={Boolean(errors.preferredDate)}
             className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25"
           />
-          {errors.preferredDate && (
-            <p className="mt-1 text-xs font-medium text-red-600">{errors.preferredDate}</p>
-          )}
+          {errors.preferredDate && <p className="mt-1 text-xs font-medium text-red-600">{errors.preferredDate}</p>}
         </div>
 
         <div>
-          <label
-            htmlFor="appt-preferredTime"
-            className="block text-sm font-semibold text-[#0B1F3A]"
-          >
+          <label htmlFor="appt-preferredTime" className="block text-sm font-semibold text-[#0B1F3A]">
             Preferred Time <span className="text-red-600">*</span>
           </label>
           <select
@@ -1225,17 +1273,11 @@ function AppointmentRequestForm() {
           >
             <option value="">Select a preferred time...</option>
             <option value="Morning (9:00 AM – 12:00 PM)">Morning (9:00 AM – 12:00 PM)</option>
-            <option value="Early Afternoon (12:00 PM – 3:00 PM)">
-              Early Afternoon (12:00 PM – 3:00 PM)
-            </option>
-            <option value="Late Afternoon (3:00 PM – 5:30 PM)">
-              Late Afternoon (3:00 PM – 5:30 PM)
-            </option>
+            <option value="Early Afternoon (12:00 PM – 3:00 PM)">Early Afternoon (12:00 PM – 3:00 PM)</option>
+            <option value="Late Afternoon (3:00 PM – 5:30 PM)">Late Afternoon (3:00 PM – 5:30 PM)</option>
             <option value="Saturday (By Appointment)">Saturday (By Appointment)</option>
           </select>
-          {errors.preferredTime && (
-            <p className="mt-1 text-xs font-medium text-red-600">{errors.preferredTime}</p>
-          )}
+          {errors.preferredTime && <p className="mt-1 text-xs font-medium text-red-600">{errors.preferredTime}</p>}
         </div>
       </div>
 
@@ -1284,31 +1326,30 @@ function HomePage({ navigate }) {
     },
     {
       key: 'preEmployment',
-      title: 'Pre-Employment Screening',
+      title: 'Employers & Business Services',
       badge: 'Employers & HR Teams',
       badgeIcon: Building2,
       description:
-        'Streamline your hiring process with timely pre-employment drug screening, specimen collection, and corporate testing coordination for businesses and staffing agencies.',
+        'Streamline your hiring and compliance with timely pre-employment drug screening, DOT/non-DOT programmes, and corporate testing coordination for businesses and agencies.',
       image: siteContent.serviceCardImages.preEmployment,
-      primaryLabel: 'Explore Workplace Screening',
-      primaryPath: '/drug-screening',
+      primaryLabel: 'Explore Business Services',
+      primaryPath: '/employers-business-services',
       secondaryLabel: 'Request a Quote',
       secondaryPath: '/contact',
       secondaryHash: 'request-a-quote',
     },
     {
       key: 'mobile',
-      title: 'Mobile Specimen Collection',
+      title: 'Mobile Collection Services',
       badge: 'Fort Worth & Greater DFW',
       badgeIcon: Car,
       description:
         'Convenient on-site DNA and drug screening collection for qualifying appointments—bringing professional, confidential service directly to your workplace or preferred location.',
       image: siteContent.serviceCardImages.mobile,
-      primaryLabel: 'Request Mobile Visit',
-      primaryPath: '/request-an-appointment',
-      secondaryLabel: 'Ask About Availability',
-      secondaryPath: '/contact',
-      secondaryHash: 'request-a-quote',
+      primaryLabel: 'Explore Mobile Collection',
+      primaryPath: '/mobile-collection-services',
+      secondaryLabel: 'Request Mobile Visit',
+      secondaryPath: '/request-an-appointment',
     },
   ];
 
@@ -1318,9 +1359,7 @@ function HomePage({ navigate }) {
 
       <section className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
-            Our Services
-          </p>
+          <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">Our Services</p>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-4xl">
             Our Testing &amp; Collection Services
           </h2>
@@ -1388,9 +1427,7 @@ function HomePage({ navigate }) {
       <section className="border-y border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
-              Simple Process
-            </p>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">Simple Process</p>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-4xl">
               How It Works
             </h2>
@@ -1418,15 +1455,10 @@ function HomePage({ navigate }) {
 
       {siteContent.pricing.length > 0 && (
         <section className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-10">
-          <h2 className="text-3xl font-extrabold tracking-tight text-[#0B1F3A]">
-            Transparent Pricing
-          </h2>
+          <h2 className="text-3xl font-extrabold tracking-tight text-[#0B1F3A]">Transparent Pricing</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {siteContent.pricing.map((tier) => (
-              <div
-                key={tier.name}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
-              >
+              <div key={tier.name} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
                 <h3 className="text-lg font-bold text-[#0B1F3A]">{tier.name}</h3>
                 <p className="mt-2 text-2xl font-extrabold text-[#0D9488]">{tier.price}</p>
                 <p className="mt-2 text-sm text-slate-600">{tier.notes}</p>
@@ -1439,9 +1471,7 @@ function HomePage({ navigate }) {
       <section className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
         <div className="grid items-start gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
-              Fast Response
-            </p>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">Fast Response</p>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-4xl">
               Request a Quote
             </h2>
@@ -1454,19 +1484,13 @@ function HomePage({ navigate }) {
             <div className="mt-6 space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-5">
               <div className="flex items-center gap-3 text-sm text-slate-700">
                 <Phone className="h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
-                <a
-                  href={siteContent.business.phoneHref}
-                  className="font-semibold text-[#0B1F3A] hover:text-[#0D9488]"
-                >
+                <a href={siteContent.business.phoneHref} className="font-semibold text-[#0B1F3A] hover:text-[#0D9488]">
                   {siteContent.business.phoneDisplay}
                 </a>
               </div>
               <div className="flex items-center gap-3 text-sm text-slate-700">
                 <Mail className="h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
-                <a
-                  href={siteContent.business.emailHref}
-                  className="font-semibold text-[#0B1F3A] hover:text-[#0D9488]"
-                >
+                <a href={siteContent.business.emailHref} className="font-semibold text-[#0B1F3A] hover:text-[#0D9488]">
                   {siteContent.business.email}
                 </a>
               </div>
@@ -1498,9 +1522,7 @@ function HomePage({ navigate }) {
         <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
-                Common Questions
-              </p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">Common Questions</p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-4xl">
                 Frequently Asked Questions
               </h2>
@@ -1581,17 +1603,12 @@ function DnaTestingPage({ navigate }) {
       <section className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-10">
         <div className="grid gap-6 md:grid-cols-2">
           {dna.legalVsNonLegal.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
-            >
+            <div key={item.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
               <span className="inline-flex rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-[#0D9488]">
                 {item.badge}
               </span>
               <h2 className="mt-3 text-xl font-bold text-[#0B1F3A]">{item.title}</h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
-                {item.description}
-              </p>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">{item.description}</p>
             </div>
           ))}
         </div>
@@ -1600,19 +1617,12 @@ function DnaTestingPage({ navigate }) {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7">
             <h2 className="text-2xl font-bold text-[#0B1F3A]">Available DNA Test Types</h2>
             <p className="mt-2 text-sm text-slate-600">
-              We support individuals, families, attorneys, and organisations with the following
-              collection options:
+              We support individuals, families, attorneys, and organisations with the following collection options:
             </p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {dna.confirmedTestTypes.map((test) => (
-                <li
-                  key={test}
-                  className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3.5 text-sm font-medium text-slate-800"
-                >
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]"
-                    aria-hidden="true"
-                  />
+                <li key={test} className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3.5 text-sm font-medium text-slate-800">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
                   <span>{test}</span>
                 </li>
               ))}
@@ -1625,9 +1635,7 @@ function DnaTestingPage({ navigate }) {
                 <MapPin className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
                 Sample Collection
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                {dna.collectionDetails}
-              </p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{dna.collectionDetails}</p>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
@@ -1713,14 +1721,8 @@ function DrugScreeningPage({ navigate }) {
               <h2 className="text-2xl font-bold text-[#0B1F3A]">Drug Screening Options</h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {drug.confirmedOptions.map((opt) => (
-                  <li
-                    key={opt}
-                    className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3.5 text-sm font-medium text-slate-800"
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]"
-                      aria-hidden="true"
-                    />
+                  <li key={opt} className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3.5 text-sm font-medium text-slate-800">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
                     <span>{opt}</span>
                   </li>
                 ))}
@@ -1735,14 +1737,8 @@ function DrugScreeningPage({ navigate }) {
               </p>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {drug.preEmploymentHighlights.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 rounded-xl bg-teal-50/60 p-3.5 text-sm font-medium text-[#0B1F3A]"
-                  >
-                    <ClipboardCheck
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]"
-                      aria-hidden="true"
-                    />
+                  <li key={item} className="flex items-start gap-2.5 rounded-xl bg-teal-50/60 p-3.5 text-sm font-medium text-[#0B1F3A]">
+                    <ClipboardCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -1766,9 +1762,7 @@ function DrugScreeningPage({ navigate }) {
                   <Car className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
                   Office &amp; Mobile Appointments
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {drug.appointmentInfo}
-                </p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{drug.appointmentInfo}</p>
               </div>
             </div>
 
@@ -1778,6 +1772,254 @@ function DrugScreeningPage({ navigate }) {
                 What to Bring
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{drug.whatToBring}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function MobileCollectionPage({ navigate }) {
+  const mobile = siteContent.mobileCollection;
+
+  return (
+    <div>
+      <section className="bg-[#0B1F3A] text-white">
+        <div className="mx-auto grid max-w-[1400px] items-center gap-8 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-16">
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold text-teal-200">
+              <Car className="h-3.5 w-3.5" aria-hidden="true" />
+              On-Site &amp; Mobile DFW Coverage
+            </span>
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
+              Mobile Collection Services
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+              {mobile.intro}
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3.5">
+              <button
+                type="button"
+                onClick={() => navigate('/request-an-appointment')}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0F766E]"
+              >
+                <Calendar className="h-4 w-4" aria-hidden="true" />
+                Request a Mobile Visit
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/contact', 'request-a-quote')}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                Request a Quote
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#123458] shadow-xl">
+              <div className="h-64 sm:h-72">
+                <SafeImage
+                  webpSrc={siteContent.serviceCardImages.mobile.webpSrc}
+                  src={siteContent.serviceCardImages.mobile.src}
+                  alt={siteContent.serviceCardImages.mobile.alt}
+                  objectPosition={siteContent.serviceCardImages.mobile.objectPosition}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-10">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7">
+            <h2 className="text-2xl font-bold text-[#0B1F3A]">Available Mobile Collection Options</h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Our trained collectors follow the same strict privacy and chain-of-custody standards
+              on-site as in our Fort Worth office:
+            </p>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {mobile.servicesAvailable.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3.5 text-sm font-medium text-slate-800">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-6 lg:col-span-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+              <h3 className="flex items-center gap-2 text-base font-bold text-[#0B1F3A]">
+                <Users className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
+                Who Benefits Most
+              </h3>
+              <ul className="mt-4 space-y-2.5">
+                {mobile.idealFor.map((client) => (
+                  <li key={client} className="flex items-start gap-2.5 text-sm text-slate-700">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
+                    <span>{client}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+              <h3 className="flex items-center gap-2 text-base font-bold text-[#0B1F3A]">
+                <MapPin className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
+                DFW Service Area
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{mobile.coverageNote}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-slate-200 bg-slate-50">
+        <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-10">
+          <h2 className="text-2xl font-extrabold text-[#0B1F3A] sm:text-3xl">How Mobile Collection Works</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {mobile.howItWorks.map((step) => (
+              <div key={step.step} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-sm font-extrabold text-[#0D9488] ring-1 ring-teal-200">
+                  {step.step}
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-[#0B1F3A]">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function EmployersBusinessPage({ navigate }) {
+  const emp = siteContent.employersBusiness;
+
+  return (
+    <div>
+      <section className="bg-[#0B1F3A] text-white">
+        <div className="mx-auto grid max-w-[1400px] items-center gap-8 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-16">
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold text-teal-200">
+              <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Corporate, Legal &amp; Workplace Programmes
+            </span>
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
+              Employers &amp; Business Services
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+              {emp.intro}
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3.5">
+              <button
+                type="button"
+                onClick={() => navigate('/contact', 'request-a-quote')}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0F766E]"
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                Request a Corporate Quote
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/request-an-appointment')}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+              >
+                <Calendar className="h-4 w-4" aria-hidden="true" />
+                Schedule Testing
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#123458] shadow-xl">
+              <div className="h-64 sm:h-72">
+                <SafeImage
+                  webpSrc={siteContent.serviceCardImages.preEmployment.webpSrc}
+                  src={siteContent.serviceCardImages.preEmployment.src}
+                  alt={siteContent.serviceCardImages.preEmployment.alt}
+                  objectPosition={siteContent.serviceCardImages.preEmployment.objectPosition}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-10">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-8 lg:col-span-7">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+              <h2 className="text-2xl font-bold text-[#0B1F3A]">Workplace Screening &amp; Business Solutions</h2>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {emp.corporateServices.map((service) => (
+                  <li key={service} className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3.5 text-sm font-medium text-slate-800">
+                    <ClipboardCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
+                    <span>{service}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+              <h2 className="text-2xl font-bold text-[#0B1F3A]">Organisations We Partner With</h2>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {emp.industriesServed.map((industry) => (
+                  <li key={industry} className="flex items-start gap-2.5 rounded-xl bg-teal-50/60 p-3.5 text-sm font-medium text-[#0B1F3A]">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
+                    <span>{industry}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="space-y-6 lg:col-span-5">
+            <div className="rounded-2xl border border-slate-200 bg-[#0B1F3A] p-6 text-white shadow-xs sm:p-8">
+              <h2 className="text-xl font-bold">Why Businesses Choose Adelle</h2>
+              <ul className="mt-5 space-y-3">
+                {emp.accountBenefits.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2.5 text-sm text-slate-200">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigate('/contact', 'request-a-quote')}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0F766E]"
+                >
+                  Open a Corporate Account
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+              <h3 className="flex items-center gap-2 text-base font-bold text-[#0B1F3A]">
+                <Phone className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
+                Speak with Our Corporate Team
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Need recurring pre-employment screening, DOT compliance testing, or on-site
+                collection for your staff? Call us directly to discuss tailored rates.
+              </p>
+              <a
+                href={siteContent.business.phoneHref}
+                className="mt-4 inline-flex items-center gap-2 text-base font-bold text-[#0D9488] hover:underline"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                {siteContent.business.phoneDisplay}
+              </a>
             </div>
           </div>
         </div>
@@ -1801,9 +2043,7 @@ function AboutPage({ navigate }) {
     <div>
       <section className="bg-[#0B1F3A] text-white">
         <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
-          <p className="text-xs font-bold uppercase tracking-widest text-teal-300">
-            About Adelle
-          </p>
+          <p className="text-xs font-bold uppercase tracking-widest text-teal-300">About Adelle</p>
           <h1 className="mt-2 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
             Trusted DNA Testing &amp; Drug Screening in Fort Worth &amp; DFW
           </h1>
@@ -1859,16 +2099,11 @@ function AboutPage({ navigate }) {
                 <Target className="h-6 w-6" aria-hidden="true" />
               </div>
               <h2 className="mt-4 text-2xl font-bold text-[#0B1F3A]">Our Mission</h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                {about.missionIntro}
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">{about.missionIntro}</p>
               <ul className="mt-4 space-y-2.5">
                 {about.missionCommitments.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]"
-                      aria-hidden="true"
-                    />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -1894,9 +2129,7 @@ function AboutPage({ navigate }) {
             </div>
           </div>
           <div className="order-1 lg:order-2 lg:col-span-7">
-            <h2 className="text-2xl font-extrabold text-[#0B1F3A] sm:text-3xl">
-              Our History (Our Story)
-            </h2>
+            <h2 className="text-2xl font-extrabold text-[#0B1F3A] sm:text-3xl">Our History (Our Story)</h2>
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base">
               {about.history.map((p) => (
                 <p key={p}>{p}</p>
@@ -1913,12 +2146,8 @@ function AboutPage({ navigate }) {
               <Award className="h-6 w-6" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
-                Our Culture
-              </p>
-              <h2 className="text-2xl font-extrabold text-[#0B1F3A] sm:text-3xl">
-                Our Five Core Values
-              </h2>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">Our Culture</p>
+              <h2 className="text-2xl font-extrabold text-[#0B1F3A] sm:text-3xl">Our Five Core Values</h2>
             </div>
           </div>
 
@@ -1926,15 +2155,10 @@ function AboutPage({ navigate }) {
             {about.coreValues.map((val) => {
               const Icon = valueIconMap[val.icon] || ShieldCheck;
               return (
-                <div
-                  key={val.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
-                >
+                <div key={val.title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
                   <Icon className="h-5 w-5 text-[#0D9488]" aria-hidden="true" />
                   <h3 className="mt-3 text-base font-bold text-[#0B1F3A]">{val.title}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                    {val.description}
-                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">{val.description}</p>
                 </div>
               );
             })}
@@ -1952,10 +2176,7 @@ function AboutPage({ navigate }) {
             <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
               {about.whoWeServe.map((client) => (
                 <li key={client} className="flex items-start gap-2 text-sm text-slate-700">
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]"
-                    aria-hidden="true"
-                  />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
                   <span>{client}</span>
                 </li>
               ))}
@@ -1971,10 +2192,7 @@ function AboutPage({ navigate }) {
             <ul className="mt-5 space-y-2.5">
               {about.partnerships.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm text-slate-200">
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-teal-300"
-                    aria-hidden="true"
-                  />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -1991,19 +2209,6 @@ function AboutPage({ navigate }) {
             </div>
           </div>
         </div>
-
-        {(siteContent.business.founderBio ||
-          siteContent.business.founderQualifications.length > 0 ||
-          siteContent.business.accreditations.length > 0) && (
-          <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-            <h2 className="text-2xl font-bold text-[#0B1F3A]">Leadership &amp; Credentials</h2>
-            {siteContent.business.founderBio && (
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                {siteContent.business.founderBio}
-              </p>
-            )}
-          </div>
-        )}
       </section>
     </div>
   );
@@ -2033,28 +2238,18 @@ function ContactPage({ quoteRef }) {
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
               <h2 className="text-lg font-bold text-[#0B1F3A]">Direct Contact</h2>
               <div className="mt-4 space-y-4">
-                <a
-                  href={biz.phoneHref}
-                  className="flex items-start gap-3 rounded-xl bg-slate-50 p-3.5 transition hover:bg-teal-50"
-                >
+                <a href={biz.phoneHref} className="flex items-start gap-3 rounded-xl bg-slate-50 p-3.5 transition hover:bg-teal-50">
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#0D9488]" aria-hidden="true" />
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Phone
-                    </p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Phone</p>
                     <p className="text-base font-bold text-[#0B1F3A]">{biz.phoneDisplay}</p>
                   </div>
                 </a>
 
-                <a
-                  href={biz.emailHref}
-                  className="flex items-start gap-3 rounded-xl bg-slate-50 p-3.5 transition hover:bg-teal-50"
-                >
+                <a href={biz.emailHref} className="flex items-start gap-3 rounded-xl bg-slate-50 p-3.5 transition hover:bg-teal-50">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#0D9488]" aria-hidden="true" />
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Email
-                    </p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Email</p>
                     <p className="break-all text-base font-bold text-[#0B1F3A]">{biz.email}</p>
                   </div>
                 </a>
@@ -2068,10 +2263,7 @@ function ContactPage({ quoteRef }) {
               </h2>
               <dl className="mt-4 space-y-2.5 text-sm">
                 {biz.hours.map((row) => (
-                  <div
-                    key={row.label}
-                    className="flex items-center justify-between border-b border-slate-100 pb-2 last:border-0 last:pb-0"
-                  >
+                  <div key={row.label} className="flex items-center justify-between border-b border-slate-100 pb-2 last:border-0 last:pb-0">
                     <dt className="font-medium text-slate-700">{row.label}</dt>
                     <dd className="font-semibold text-[#0B1F3A]">{row.value}</dd>
                   </div>
@@ -2095,20 +2287,16 @@ function ContactPage({ quoteRef }) {
                   referrerPolicy="no-referrer-when-downgrade"
                 />
               </div>
-              {biz.streetAddress && (
-                <p className="mt-2 text-sm text-slate-700">{biz.streetAddress}</p>
-              )}
-              {biz.directionsUrl && (
-                <a
-                  href={biz.directionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D9488] hover:underline"
-                >
-                  Get Directions
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              )}
+              {biz.streetAddress && <p className="mt-2 text-sm text-slate-700">{biz.streetAddress}</p>}
+              <a
+                href={biz.directionsUrl || 'https://www.google.com/maps/search/?api=1&query=Fort+Worth%2C+Texas'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D9488] hover:underline"
+              >
+                Get Directions
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
@@ -2130,9 +2318,7 @@ function AppointmentPage() {
     <div>
       <section className="bg-[#0B1F3A] text-white">
         <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-10">
-          <p className="text-xs font-bold uppercase tracking-widest text-teal-300">
-            Schedule a Visit
-          </p>
+          <p className="text-xs font-bold uppercase tracking-widest text-teal-300">Schedule a Visit</p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">
             Request an Appointment
           </h1>
@@ -2159,17 +2345,11 @@ function AppointmentPage() {
                 </li>
                 <li className="flex gap-2.5">
                   <span className="font-bold text-[#0D9488]">2.</span>
-                  <span>
-                    We reach out by phone or email to confirm your slot and share any preparation
-                    details.
-                  </span>
+                  <span>We reach out by phone or email to confirm your slot and share any preparation details.</span>
                 </li>
                 <li className="flex gap-2.5">
                   <span className="font-bold text-[#0D9488]">3.</span>
-                  <span>
-                    Attend your appointment in Fort Worth or arrange a qualifying mobile collection
-                    visit.
-                  </span>
+                  <span>Attend your appointment in Fort Worth or arrange a qualifying mobile collection visit.</span>
                 </li>
               </ol>
             </div>
@@ -2201,19 +2381,23 @@ export default function AdelleWebsite() {
 
   const navItems = [
     { label: 'Home', path: '/' },
+    { label: 'About Us', path: '/about' },
+    { label: 'Drug Testing', path: '/drug-screening' },
     { label: 'DNA Testing', path: '/dna-testing' },
-    { label: 'Drug Screening', path: '/drug-screening' },
-    { label: 'About', path: '/about' },
-    { label: 'Contact', path: '/contact' },
+    { label: 'Mobile Collection Services', path: '/mobile-collection-services' },
+    { label: 'Employers & Business Services', path: '/employers-business-services' },
+    { label: 'Contact Us', path: '/contact' },
   ];
 
   useEffect(() => {
     const titles = {
       '/': 'DNA Testing & Drug Screening | Adelle Screening & Testing Services LLC',
-      '/dna-testing': 'DNA Testing Services | Adelle Screening & Testing Services LLC',
-      '/drug-screening': 'Drug Screening Services | Adelle Screening & Testing Services LLC',
       '/about': 'About Us | Adelle Screening & Testing Services LLC',
-      '/contact': 'Contact & Request a Quote | Adelle Screening & Testing Services LLC',
+      '/drug-screening': 'Drug Testing Services | Adelle Screening & Testing Services LLC',
+      '/dna-testing': 'DNA Testing Services | Adelle Screening & Testing Services LLC',
+      '/mobile-collection-services': 'Mobile Collection Services | Adelle Screening & Testing Services LLC',
+      '/employers-business-services': 'Employers & Business Services | Adelle Screening & Testing Services LLC',
+      '/contact': 'Contact Us & Request a Quote | Adelle Screening & Testing Services LLC',
       '/request-an-appointment': 'Request an Appointment | Adelle Screening & Testing Services LLC',
     };
     document.title = titles[currentPath] || siteContent.business.name;
@@ -2240,6 +2424,10 @@ export default function AdelleWebsite() {
         return <DnaTestingPage navigate={navigate} />;
       case '/drug-screening':
         return <DrugScreeningPage navigate={navigate} />;
+      case '/mobile-collection-services':
+        return <MobileCollectionPage navigate={navigate} />;
+      case '/employers-business-services':
+        return <EmployersBusinessPage navigate={navigate} />;
       case '/about':
         return <AboutPage navigate={navigate} />;
       case '/contact':
@@ -2262,11 +2450,11 @@ export default function AdelleWebsite() {
       </a>
 
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="flex items-center gap-3 rounded-lg text-left focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:ring-offset-2"
+            className="flex shrink-0 items-center gap-2.5 rounded-lg text-left focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:ring-offset-2"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1F3A] text-[#2DD4BF] shadow-xs">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
@@ -2275,13 +2463,13 @@ export default function AdelleWebsite() {
               <span className="block text-base font-extrabold leading-tight text-[#0B1F3A]">
                 {siteContent.business.shortName}
               </span>
-              <span className="block text-xs font-medium text-slate-500">
+              <span className="block text-[11px] font-medium text-slate-500">
                 {siteContent.business.subtitle}
               </span>
             </span>
           </button>
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-0.5 xl:flex">
             {navItems.map((item) => {
               const active = currentPath === item.path;
               return (
@@ -2290,7 +2478,7 @@ export default function AdelleWebsite() {
                   type="button"
                   onClick={() => navigate(item.path)}
                   aria-current={active ? 'page' : undefined}
-                  className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition ${
+                  className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-semibold transition ${
                     active
                       ? 'bg-slate-100 text-[#0B1F3A]'
                       : 'text-slate-600 hover:bg-slate-50 hover:text-[#0B1F3A]'
@@ -2302,18 +2490,11 @@ export default function AdelleWebsite() {
             })}
           </nav>
 
-          <div className="hidden items-center gap-4 lg:flex">
-            <button
-              type="button"
-              onClick={() => navigate('/contact', 'request-a-quote')}
-              className="text-sm font-semibold text-[#0B1F3A] transition hover:text-[#0D9488]"
-            >
-              Request a Quote
-            </button>
+          <div className="hidden shrink-0 items-center gap-3 xl:flex">
             <button
               type="button"
               onClick={() => navigate('/request-an-appointment')}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:ring-offset-2"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#0D9488] px-4 py-2.5 text-[13px] font-semibold text-white shadow-xs transition hover:bg-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:ring-offset-2"
             >
               <Calendar className="h-4 w-4" aria-hidden="true" />
               Request an Appointment
@@ -2325,7 +2506,7 @@ export default function AdelleWebsite() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex items-center justify-center rounded-lg p-2.5 text-[#0B1F3A] hover:bg-slate-100 lg:hidden"
+            className="inline-flex items-center justify-center rounded-lg p-2.5 text-[#0B1F3A] hover:bg-slate-100 xl:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-6 w-6" aria-hidden="true" />
@@ -2338,7 +2519,7 @@ export default function AdelleWebsite() {
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 lg:hidden"
+            className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 xl:hidden"
           >
             <div className="space-y-1">
               {navItems.map((item) => {
@@ -2393,9 +2574,7 @@ export default function AdelleWebsite() {
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-[#2DD4BF]">
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <span className="text-base font-bold text-white">
-                  {siteContent.business.name}
-                </span>
+                <span className="text-base font-bold text-white">{siteContent.business.name}</span>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-400">
                 {siteContent.business.tagline} {siteContent.business.serviceArea}.
@@ -2403,87 +2582,51 @@ export default function AdelleWebsite() {
             </div>
 
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-teal-300">
-                Services
-              </h3>
+              <h3 className="text-xs font-bold uppercase tracking-widest text-teal-300">Services</h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/dna-testing')}
-                    className="hover:text-white"
-                  >
+                  <button type="button" onClick={() => navigate('/drug-screening')} className="hover:text-white">
+                    Drug Testing
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onClick={() => navigate('/dna-testing')} className="hover:text-white">
                     DNA Testing
                   </button>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/drug-screening')}
-                    className="hover:text-white"
-                  >
-                    Drug Screening
+                  <button type="button" onClick={() => navigate('/mobile-collection-services')} className="hover:text-white">
+                    Mobile Collection Services
                   </button>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/drug-screening')}
-                    className="hover:text-white"
-                  >
-                    Pre-Employment Screening
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/request-an-appointment')}
-                    className="hover:text-white"
-                  >
-                    Mobile Specimen Collection
+                  <button type="button" onClick={() => navigate('/employers-business-services')} className="hover:text-white">
+                    Employers &amp; Business Services
                   </button>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-teal-300">
-                Quick Links
-              </h3>
+              <h3 className="text-xs font-bold uppercase tracking-widest text-teal-300">Quick Links</h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/about')}
-                    className="hover:text-white"
-                  >
-                    About Adelle
+                  <button type="button" onClick={() => navigate('/about')} className="hover:text-white">
+                    About Us
                   </button>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/request-an-appointment')}
-                    className="hover:text-white"
-                  >
+                  <button type="button" onClick={() => navigate('/request-an-appointment')} className="hover:text-white">
                     Request an Appointment
                   </button>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/contact', 'request-a-quote')}
-                    className="hover:text-white"
-                  >
+                  <button type="button" onClick={() => navigate('/contact', 'request-a-quote')} className="hover:text-white">
                     Request a Quote
                   </button>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/contact')}
-                    className="hover:text-white"
-                  >
+                  <button type="button" onClick={() => navigate('/contact')} className="hover:text-white">
                     Contact Us
                   </button>
                 </li>
@@ -2491,9 +2634,7 @@ export default function AdelleWebsite() {
             </div>
 
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-teal-300">
-                Contact
-              </h3>
+              <h3 className="text-xs font-bold uppercase tracking-widest text-teal-300">Contact</h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
                   <a href={siteContent.business.phoneHref} className="hover:text-white">
@@ -2501,10 +2642,7 @@ export default function AdelleWebsite() {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href={siteContent.business.emailHref}
-                    className="break-all hover:text-white"
-                  >
+                  <a href={siteContent.business.emailHref} className="break-all hover:text-white">
                     {siteContent.business.email}
                   </a>
                 </li>
