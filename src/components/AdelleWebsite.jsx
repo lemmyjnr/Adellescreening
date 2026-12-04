@@ -78,7 +78,6 @@ const siteContent = {
         'Find the right test, request an appointment, or speak to our team.',
       primaryCta: { label: 'Request an Appointment', path: '/request-an-appointment' },
       secondaryCta: { label: 'Request a Quote', path: '/contact', hash: 'request-a-quote' },
-      webpSrc: '/assets/images/hero/hero-dna-drug-screening.webp',
       src: '/assets/images/hero/hero-dna-drug-screening.jpg',
       alt: 'Smiling healthcare professional wearing a white medical coat and blue gloves holding a DNA collection swab and specimen tube',
       objectPositionClass:
@@ -93,7 +92,6 @@ const siteContent = {
         'Professional paternity, family, immigration, and court-admissible chain-of-custody DNA collection.',
       primaryCta: { label: 'Explore DNA Testing', path: '/dna-testing' },
       secondaryCta: { label: 'Request an Appointment', path: '/request-an-appointment' },
-      webpSrc: '/assets/images/hero/hero-family-dna-collection.webp',
       src: '/assets/images/hero/hero-family-dna-collection.jpg',
       alt: 'Healthcare professional explaining the DNA collection process to a family in a modern clinical environment',
       objectPositionClass:
@@ -108,7 +106,6 @@ const siteContent = {
         'DOT, non-DOT, and pre-employment specimen collection for employers, staffing agencies, healthcare facilities, and individuals.',
       primaryCta: { label: 'Explore Drug Screening', path: '/drug-screening' },
       secondaryCta: { label: 'Request a Quote', path: '/contact', hash: 'request-a-quote' },
-      webpSrc: '/assets/images/hero/hero-drug-screening-collection.webp',
       src: '/assets/images/hero/hero-drug-screening-collection.jpg',
       alt: 'Healthcare professional attending to a worker wearing a high-visibility safety vest and sealing a specimen collection container',
       objectPositionClass:
@@ -118,25 +115,21 @@ const siteContent = {
 
   serviceCardImages: {
     dna: {
-      webpSrc: '/assets/images/services/dna-testing.webp',
       src: '/assets/images/services/dna-testing.jpg',
       alt: 'Female healthcare professional in a white coat and blue gloves holding a sterile DNA collection swab and specimen tube',
       objectPosition: '55% 22%',
     },
     drug: {
-      webpSrc: '/assets/images/services/drug-screening.webp',
       src: '/assets/images/services/drug-screening.jpg',
       alt: 'Healthcare professional wearing protective eyewear and gloves handling and sealing a urine specimen container in a clinical setting',
       objectPosition: '45% 32%',
     },
     preEmployment: {
-      webpSrc: '/assets/images/services/pre-employment-screening.webp',
       src: '/assets/images/services/pre-employment-screening.jpg',
       alt: 'Healthcare professional reviewing pre-employment screening documentation with a worker wearing a high-visibility safety vest',
       objectPosition: '50% 20%',
     },
     mobile: {
-      webpSrc: '/assets/images/services/mobile-specimen-collection.webp',
       src: '/assets/images/services/mobile-specimen-collection.jpg',
       alt: 'Mobile healthcare specialist arriving at a client location with a portable specimen collection bag and tablet',
       objectPosition: '45% 20%',
@@ -413,7 +406,6 @@ const siteContent = {
 
 function SafeImage({
   src,
-  webpSrc,
   alt,
   className = '',
   objectPosition,
@@ -425,31 +417,13 @@ function SafeImage({
   const loadingAttr = priority ? 'eager' : 'lazy';
   const fetchPriorityAttr = priority ? 'high' : undefined;
 
-  if (hasError || (!src && !webpSrc)) {
+  if (hasError || !src) {
     return (
       <div
         role="img"
         aria-label={alt}
         className={`flex items-center justify-center bg-gradient-to-br from-[#0B1F3A] via-[#123458] to-[#0D9488] ${className}`}
       />
-    );
-  }
-
-  if (webpSrc) {
-    return (
-      <picture className="block h-full w-full">
-        <source srcSet={webpSrc} type="image/webp" />
-        <img
-          src={src || webpSrc}
-          alt={alt}
-          loading={loadingAttr}
-          fetchPriority={fetchPriorityAttr}
-          decoding="async"
-          style={imgStyle}
-          onError={() => setHasError(true)}
-          className={className}
-        />
-      </picture>
     );
   }
 
@@ -479,8 +453,7 @@ function HeroCarousel({ navigate }) {
     const link = document.createElement('link');
     link.rel = 'preload';
     link.as = 'image';
-    link.href = firstSlide.webpSrc;
-    link.type = 'image/webp';
+    link.href = firstSlide.src;
     document.head.appendChild(link);
     return () => {
       if (link.parentNode) link.parentNode.removeChild(link);
@@ -576,7 +549,6 @@ function HeroCarousel({ navigate }) {
               className="absolute inset-0 will-change-transform"
             >
               <SafeImage
-                webpSrc={slide.webpSrc}
                 src={slide.src}
                 alt={slide.alt}
                 priority={idx === 0}
@@ -1379,7 +1351,6 @@ function HomePage({ navigate }) {
               >
                 <div className="relative h-56 w-full overflow-hidden bg-[#0B1F3A] sm:h-60 md:h-64 lg:h-[268px]">
                   <SafeImage
-                    webpSrc={card.image.webpSrc}
                     src={card.image.src}
                     alt={card.image.alt}
                     objectPosition={card.image.objectPosition}
@@ -1588,7 +1559,6 @@ function DnaTestingPage({ navigate }) {
             <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#123458] shadow-xl">
               <div className="h-64 sm:h-72">
                 <SafeImage
-                  webpSrc={siteContent.heroSlides[1].webpSrc}
                   src={siteContent.heroSlides[1].src}
                   alt={siteContent.heroSlides[1].alt}
                   objectPosition="55% 22%"
@@ -1702,7 +1672,6 @@ function DrugScreeningPage({ navigate }) {
             <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#123458] shadow-xl">
               <div className="h-64 sm:h-72">
                 <SafeImage
-                  webpSrc={siteContent.heroSlides[2].webpSrc}
                   src={siteContent.heroSlides[2].src}
                   alt={siteContent.heroSlides[2].alt}
                   objectPosition="55% 22%"
@@ -1750,7 +1719,6 @@ function DrugScreeningPage({ navigate }) {
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
               <div className="h-52">
                 <SafeImage
-                  webpSrc={siteContent.serviceCardImages.drug.webpSrc}
                   src={siteContent.serviceCardImages.drug.src}
                   alt={siteContent.serviceCardImages.drug.alt}
                   objectPosition={siteContent.serviceCardImages.drug.objectPosition}
@@ -1822,7 +1790,6 @@ function MobileCollectionPage({ navigate }) {
             <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#123458] shadow-xl">
               <div className="h-64 sm:h-72">
                 <SafeImage
-                  webpSrc={siteContent.serviceCardImages.mobile.webpSrc}
                   src={siteContent.serviceCardImages.mobile.src}
                   alt={siteContent.serviceCardImages.mobile.alt}
                   objectPosition={siteContent.serviceCardImages.mobile.objectPosition}
@@ -1941,7 +1908,6 @@ function EmployersBusinessPage({ navigate }) {
             <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#123458] shadow-xl">
               <div className="h-64 sm:h-72">
                 <SafeImage
-                  webpSrc={siteContent.serviceCardImages.preEmployment.webpSrc}
                   src={siteContent.serviceCardImages.preEmployment.src}
                   alt={siteContent.serviceCardImages.preEmployment.alt}
                   objectPosition={siteContent.serviceCardImages.preEmployment.objectPosition}
@@ -2067,7 +2033,6 @@ function AboutPage({ navigate }) {
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#0B1F3A] shadow-md">
               <div className="h-72 sm:h-80">
                 <SafeImage
-                  webpSrc={siteContent.serviceCardImages.dna.webpSrc}
                   src={siteContent.serviceCardImages.dna.src}
                   alt={siteContent.serviceCardImages.dna.alt}
                   objectPosition={siteContent.serviceCardImages.dna.objectPosition}
@@ -2119,7 +2084,6 @@ function AboutPage({ navigate }) {
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#0B1F3A] shadow-md">
               <div className="h-72 sm:h-80">
                 <SafeImage
-                  webpSrc={siteContent.serviceCardImages.mobile.webpSrc}
                   src={siteContent.serviceCardImages.mobile.src}
                   alt={siteContent.serviceCardImages.mobile.alt}
                   objectPosition={siteContent.serviceCardImages.mobile.objectPosition}
