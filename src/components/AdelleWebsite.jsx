@@ -47,6 +47,8 @@ const siteContent = {
       { label: 'Monday – Friday', value: 'By appointment' },
       { label: 'Saturday', value: 'By appointment' },
     ],
+    logoLightBg: '/assets/images/logo-dark.png',
+    logoDarkBg: '/assets/images/logo-light.png',
     streetAddress: null,
     directionsUrl: null,
     founderBio: null,
@@ -2420,15 +2422,28 @@ export default function AdelleWebsite() {
             onClick={() => navigate('/')}
             className="flex shrink-0 items-center gap-2.5 rounded-lg text-left focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:ring-offset-2"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1F3A] text-[#2DD4BF] shadow-xs">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span>
-              <span className="block text-base font-extrabold leading-tight text-[#0B1F3A]">
-                {siteContent.business.shortName}
+            <img
+              src={siteContent.business.logoLightBg}
+              alt="Adelle Screening and Testing Services LLC"
+              className="h-12 w-auto object-contain sm:h-14"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+                if (e.currentTarget.nextElementSibling) {
+                  e.currentTarget.nextElementSibling.style.display = 'flex';
+                }
+              }}
+            />
+            <span className="hidden items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1F3A] text-[#2DD4BF] shadow-xs">
+                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="block text-[11px] font-medium text-slate-500">
-                {siteContent.business.subtitle}
+              <span>
+                <span className="block text-base font-extrabold leading-tight text-[#0B1F3A]">
+                  {siteContent.business.shortName}
+                </span>
+                <span className="block text-[11px] font-medium text-slate-500">
+                  {siteContent.business.subtitle}
+                </span>
               </span>
             </span>
           </button>
@@ -2534,7 +2549,18 @@ export default function AdelleWebsite() {
         <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-10">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             <div>
-              <div className="flex items-center gap-2.5">
+              <img
+                src={siteContent.business.logoDarkBg}
+                alt="Adelle Screening and Testing Services LLC"
+                className="h-14 w-auto object-contain"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                  if (e.currentTarget.nextElementSibling) {
+                    e.currentTarget.nextElementSibling.style.display = 'flex';
+                  }
+                }}
+              />
+              <div className="hidden items-center gap-2.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-[#2DD4BF]">
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </span>
