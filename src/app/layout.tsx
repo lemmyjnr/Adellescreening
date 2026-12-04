@@ -8,6 +8,10 @@ export const metadata: Metadata = {
   },
   description:
     "Professional, confidential DNA testing, DOT & non-DOT drug screening, pre-employment testing, and mobile specimen collection in Fort Worth and the greater DFW area.",
+  icons: {
+    icon: "/assets/images/logo-dark.png",
+    apple: "/assets/images/logo-dark.png",
+  },
 };
 
 export default function RootLayout({
