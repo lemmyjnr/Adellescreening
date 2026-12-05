@@ -41,8 +41,22 @@ const siteContent = {
     serviceArea: 'Serving Fort Worth and the greater DFW area',
     phoneDisplay: '210-870-9472',
     phoneHref: 'tel:+12108709472',
-    email: 'pat.adeleye@hotmail.com',
-    emailHref: 'mailto:pat.adeleye@hotmail.com',
+    email: 'info@adellescreeningservices.com',
+    emailHref: 'mailto:info@adellescreeningservices.com',
+    emails: [
+      {
+        address: 'info@adellescreeningservices.com',
+        href: 'mailto:info@adellescreeningservices.com',
+      },
+      {
+        address: 'patienceadeleye@adellescreeningservices.com',
+        href: 'mailto:patienceadeleye@adellescreeningservices.com',
+      },
+      {
+        address: 'pat.adeleye@hotmail.com',
+        href: 'mailto:pat.adeleye@hotmail.com',
+      },
+    ],
     hours: [
       { label: 'Monday – Friday', value: 'By appointment' },
       { label: 'Saturday', value: 'By appointment' },
@@ -1461,11 +1475,19 @@ function HomePage({ navigate }) {
                   {siteContent.business.phoneDisplay}
                 </a>
               </div>
-              <div className="flex items-center gap-3 text-sm text-slate-700">
-                <Mail className="h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
-                <a href={siteContent.business.emailHref} className="font-semibold text-[#0B1F3A] hover:text-[#0D9488]">
-                  {siteContent.business.email}
-                </a>
+              <div className="flex items-start gap-3 text-sm text-slate-700">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
+                <div className="flex flex-col space-y-1">
+                  {siteContent.business.emails.map((item) => (
+                    <a
+                      key={item.address}
+                      href={item.href}
+                      className="break-all font-semibold text-[#0B1F3A] hover:text-[#0D9488]"
+                    >
+                      {item.address}
+                    </a>
+                  ))}
+                </div>
               </div>
               <div className="flex items-center gap-3 text-sm text-slate-700">
                 <MapPin className="h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
@@ -2212,13 +2234,23 @@ function ContactPage({ quoteRef }) {
                   </div>
                 </a>
 
-                <a href={biz.emailHref} className="flex items-start gap-3 rounded-xl bg-slate-50 p-3.5 transition hover:bg-teal-50">
+                <div className="flex items-start gap-3 rounded-xl bg-slate-50 p-3.5">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#0D9488]" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Email</p>
-                    <p className="break-all text-base font-bold text-[#0B1F3A]">{biz.email}</p>
+                    <div className="mt-1 flex flex-col space-y-1.5">
+                      {biz.emails.map((item) => (
+                        <a
+                          key={item.address}
+                          href={item.href}
+                          className="break-all text-sm font-bold text-[#0B1F3A] transition hover:text-[#0D9488] sm:text-base"
+                        >
+                          {item.address}
+                        </a>
+                      ))}
+                    </div>
                   </div>
-                </a>
+                </div>
               </div>
             </div>
 
@@ -2631,11 +2663,13 @@ export default function AdelleWebsite() {
                     {siteContent.business.phoneDisplay}
                   </a>
                 </li>
-                <li>
-                  <a href={siteContent.business.emailHref} className="break-all hover:text-white">
-                    {siteContent.business.email}
-                  </a>
-                </li>
+                {siteContent.business.emails.map((item) => (
+                  <li key={item.address}>
+                    <a href={item.href} className="break-all hover:text-white">
+                      {item.address}
+                    </a>
+                  </li>
+                ))}
                 <li className="text-slate-400">{siteContent.business.locationSummary}</li>
                 <li className="text-slate-400">Mon – Sat: By appointment</li>
               </ul>
