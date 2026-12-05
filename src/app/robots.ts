@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
+  const baseUrl = "https://" + "adellescreeningservices.com";
   return {
     rules: {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://adellescreeningservices.com/sitemap.xml",
+    sitemap: `${baseUrl}/sitemap.xml`,
   };
 }
