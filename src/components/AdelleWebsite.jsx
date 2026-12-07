@@ -63,8 +63,8 @@ const siteContent = {
     ],
     logoLightBg: '/assets/images/logo-dark.png',
     logoDarkBg: '/assets/images/logo-light.png',
-    streetAddress: null,
-    directionsUrl: null,
+    streetAddress: '2462 E Long Ave, Suite 131, Fort Worth, TX 76106',
+    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=2462+E+Long+Ave+Fort+Worth+TX+76106',
     founderBio: null,
     founderQualifications: [],
     accreditations: [],
@@ -2279,7 +2279,7 @@ function ContactPage({ quoteRef }) {
               <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
                 <iframe
                   title="Adelle Screening & Testing Services Location Map - Fort Worth, Texas"
-                  src="https://www.google.com/maps?q=Fort+Worth,+TX&output=embed"
+                  src="https://www.google.com/maps?q=2462+E+Long+Ave,+Fort+Worth,+TX+76106&output=embed"
                   className="h-52 w-full border-0"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -2287,7 +2287,7 @@ function ContactPage({ quoteRef }) {
               </div>
               {biz.streetAddress && <p className="mt-2 text-sm text-slate-700">{biz.streetAddress}</p>}
               <a
-                href={biz.directionsUrl || 'https://www.google.com/maps/search/?api=1&query=Fort+Worth%2C+Texas'}
+                href={biz.directionsUrl || 'https://www.google.com/maps/search/?api=1&query=2462+E+Long+Ave+Fort+Worth+TX+76106'}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D9488] hover:underline"
