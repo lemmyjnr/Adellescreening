@@ -2676,9 +2676,23 @@ export default function AdelleWebsite() {
             </div>
           </div>
 
-          <div className="mt-10 border-t border-white/10 pt-6 text-xs text-slate-400">
-            © {new Date().getFullYear()} {siteContent.business.name}. All rights reserved.
-          </div>
+          <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-slate-400">
+              <p>
+                © {new Date().getFullYear()}{' '}
+                <span className="font-semibold text-white">{siteContent.business.name}</span>. All
+                rights reserved.
+              </p>
+              <p className="mt-2">
+                <a
+                  href="https://trinarymedia.lovable.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[#2DD4BF] transition hover:underline"
+                >
+                  Designed by Trinary Digital Lab
+                </a>
+              </p>
+            </div>
         </div>
       </footer>
     </div>
